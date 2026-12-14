@@ -200,7 +200,7 @@ navigator.mediaDevices.getUserMedia({
 The scanner:
 
 1. Opens a rear/environment camera when available
-2. Shows a dashed box to help you frame the full song title
+2. Shows a solid cyan box to help you frame the full song title
 3. Captures only the area inside the box to an offscreen canvas
 4. Runs one OCR pass per capture while the camera is open
 5. Matches recognized text against the song database
@@ -236,7 +236,7 @@ Recognition languages:
 jpn+eng
 ```
 
-The live scanner keeps one persistent Tesseract worker while scanning and terminates it when the scanner closes. The scan box covers the center 72% of the preview width and 20% of its height. The crop follows the box even when the camera and preview have different aspect ratios.
+The live scanner keeps one persistent Tesseract worker while scanning and terminates it when the scanner closes. The camera image is center-cropped to fill the preview without stretching. The solid cyan guide covers the center 92% of the visible preview width and 20% of its height. Each scan maps the guide back to camera pixels, including after rotation.
 
 ### Text Normalization
 
